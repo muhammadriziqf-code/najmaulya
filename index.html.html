@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Najma Ulya Izzatunnisa' — Portofolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #f6f1e9;
+      --ink: #18140e;
+      --gold: #b08d4e;
+      --gold-light: #cca85e;
+      --muted: #6b5f4e;
+      --line: rgba(176,141,78,0.22);
+      --bg2: #f0ebe0;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5rem;
+      background: rgba(246,241,233,0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; letter-spacing: 0.25em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.73rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 22px; height: 1.5px; background: var(--gold); display: block; transition: 0.3s; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      padding: 7rem 5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute; right: -80px; top: 50%;
+      transform: translateY(-50%);
+      width: 600px; height: 600px;
+      border: 1px solid var(--line); border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-bg-circle::after {
+      content: ''; position: absolute; inset: 50px;
+      border: 1px solid var(--line); border-radius: 50%;
+    }
+    .hero-left { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold);
+      padding: 0.28rem 0.9rem; margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 300; line-height: 1.08;
+      opacity: 0; animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero-name em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      margin-top: 1.2rem; font-size: 0.95rem;
+      color: var(--muted); max-width: 440px;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-divider {
+      width: 48px; height: 1px; background: var(--gold);
+      margin: 2rem 0;
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-contacts {
+      display: flex; flex-direction: column; gap: 0.45rem;
+      opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .hero-contacts a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.82rem; letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .hero-contacts a:hover { color: var(--gold); }
+    .hero-contacts span { color: var(--gold); margin-right: 0.6rem; }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem;
+      opacity: 0; animation: fadeUp 0.7s 0.75s forwards;
+    }
+    .btn {
+      display: inline-block; text-decoration: none;
+      font-size: 0.73rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.75rem 1.8rem;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--cream);
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      border: 1px solid var(--gold); color: var(--gold);
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--cream); }
+
+    /* HERO RIGHT — photo placeholder */
+    .hero-right {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .photo-frame {
+      width: 320px; height: 400px;
+      border: 1px solid var(--line);
+      position: relative;
+      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+    }
+    .photo-frame::before {
+      content: ''; position: absolute;
+      inset: -12px 12px 12px -12px;
+      border: 1px solid var(--line); z-index: -1;
+    }
+    .photo-inner {
+      width: 100%; height: 100%;
+      background: var(--bg2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.8rem; color: var(--muted);
+      font-size: 0.78rem; letter-spacing: 0.1em; text-align: center;
+      padding: 1rem;
+    }
+    .photo-inner svg { opacity: 0.35; }
+    .photo-note { font-size: 0.68rem; opacity: 0.6; }
+
+    /* SECTIONS GENERAL */
+    section { padding: 6rem 5rem; }
+    section:nth-child(even) { background: var(--bg2); }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300; line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .stat-box {
+      padding: 1.5rem; border: 1px solid var(--line); background: var(--cream);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; color: var(--gold); line-height: 1;
+    }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); margin-top: 0.4rem; text-transform: uppercase; }
+
+    /* SKILLS */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .skill-tag {
+      padding: 0.5rem 1.2rem; border: 1px solid var(--line);
+      font-size: 0.78rem; letter-spacing: 0.1em; color: var(--muted);
+      transition: all 0.3s; cursor: default;
+    }
+    .skill-tag:hover { border-color: var(--gold); color: var(--gold); background: rgba(176,141,78,0.06); }
+
+    /* EDUCATION */
+    .edu-list { display: flex; flex-direction: column; gap: 2.5rem; }
+    .edu-item {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 2rem; padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-year { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--gold); padding-top: 0.2rem; text-transform: uppercase; }
+    .edu-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; }
+    .edu-detail { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; }
+
+    /* ORGANIZATIONS */
+    .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .org-card {
+      padding: 1.8rem; border: 1px solid var(--line);
+      transition: border-color 0.3s, transform 0.3s;
+      background: var(--cream);
+    }
+    .org-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .org-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .org-roles { list-style: none; }
+    .org-roles li {
+      font-size: 0.8rem; color: var(--muted);
+      padding: 0.2rem 0; border-bottom: 1px solid var(--line);
+    }
+    .org-roles li:last-child { border-bottom: none; }
+    .org-year { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 0.8rem; }
+
+    /* ACHIEVEMENTS */
+    .ach-list { display: flex; flex-direction: column; gap: 1rem; }
+    .ach-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      padding: 1.4rem 1.6rem; border: 1px solid var(--line);
+      transition: border-color 0.3s;
+    }
+    .ach-item:hover { border-color: var(--gold); }
+    .ach-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 1px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 0.9rem;
+    }
+    .ach-title { font-size: 0.92rem; font-weight: 400; }
+    .ach-year { font-size: 0.72rem; color: var(--gold); margin-top: 0.2rem; }
+
+    /* ACTIVITIES */
+    .act-tabs { display: flex; gap: 0; margin-bottom: 2rem; flex-wrap: wrap; }
+    .act-tab {
+      padding: 0.6rem 1.5rem; border: 1px solid var(--line);
+      font-size: 0.73rem; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; background: transparent; color: var(--muted);
+      transition: all 0.3s; margin-right: -1px;
+    }
+    .act-tab.active { background: var(--gold); color: var(--cream); border-color: var(--gold); z-index: 1; }
+    .act-tab:hover:not(.active) { color: var(--gold); border-color: var(--gold); }
+    .act-panel { display: none; }
+    .act-panel.active { display: block; }
+    .act-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .act-list li {
+      font-size: 0.88rem; color: var(--muted);
+      padding: 0.7rem 1rem; border-left: 2px solid var(--line);
+      transition: border-color 0.3s;
+    }
+    .act-list li:hover { border-color: var(--gold); color: var(--ink); }
+
+    /* WORKS */
+    .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .work-card {
+      padding: 2rem; border: 1px solid var(--line);
+      transition: all 0.3s; position: relative; overflow: hidden;
+      background: var(--cream);
+    }
+    .work-card::before {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .work-card:hover::before { transform: scaleX(1); }
+    .work-card:hover { transform: translateY(-4px); }
+    .work-type {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem;
+    }
+    .work-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.4; }
+    .work-pub { font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; }
+
+    /* CONTACT */
+    .contact-inner {
+      max-width: 600px; margin: 0 auto; text-align: center;
+    }
+    .contact-email {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--gold); text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.3rem;
+      transition: border-color 0.3s;
+      display: inline-block; margin: 1.5rem 0;
+    }
+    .contact-email:hover { border-color: var(--gold); }
+    .contact-phone { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 5rem;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.8rem; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--cream); padding: 1.5rem 2rem; border-bottom: 1px solid var(--line); gap: 1.2rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      #hero { grid-template-columns: 1fr; padding: 6rem 1.8rem 3rem; }
+      .hero-right { display: none; }
+      .hero-bg-circle { display: none; }
+      section { padding: 4rem 1.8rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .edu-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      footer { padding: 1.5rem 1.8rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">N · U · I</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#education">Pendidikan</a></li>
+    <li><a href="#organizations">Organisasi</a></li>
+    <li><a href="#achievements">Prestasi</a></li>
+    <li><a href="#activities">Kegiatan</a></li>
+    <li><a href="#works">Karya</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Hukum Keluarga Islam · UIN Sunan Kalijaga</div>
+    <h1 class="hero-name">
+      Najma Ulya<br/><em>Izzatunnisa'</em>
+    </h1>
+    <p class="hero-sub">
+      Mahasiswa Hukum Keluarga Islam dengan minat kuat dalam public speaking, riset hukum, dan penulisan karya ilmiah. Berpengalaman di berbagai organisasi akademik dan sosial.
+    </p>
+    <div class="hero-divider"></div>
+    <div class="hero-contacts">
+      <a href="tel:081252713022"><span>☎</span> 081252713022</a>
+      <a href="mailto:najmaizza05@gmail.com"><span>✉</span> najmaizza05@gmail.com</a>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
+      <a href="#works" class="btn btn-outline">Lihat Karya</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <div class="photo-inner">
+        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <div class="photo-note"></div> <img src="najma.jpeg" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bg-circle"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">Profil</div>
+  <h2 class="section-title reveal">Tentang <em>Saya</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Mahasiswa UIN Sunan Kalijaga Yogyakarta Jurusan Hukum Keluarga Islam, Fakultas Syariah dan Hukum. Mendalami ilmu hukum secara umum, baik pidana maupun perdata, dengan fokus pada kajian hukum keluarga.</p>
+      <p>Memiliki minat dalam bidang public speaking, riset dan penulisan karya ilmiah yang didukung kemampuan analisis, ketelatenan, dan kemampuan belajar yang cepat.</p>
+      <p>Keahlian organisasi teruji, dipadukan dengan komitmen untuk membentuk lingkungan organisasi yang positif dan kolaboratif.</p>
+      <br/>
+      <div class="section-label" style="margin-bottom:0.8rem;">Keterampilan</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Public Speaking</span>
+        <span class="skill-tag">MC & Moderator</span>
+        <span class="skill-tag">Riset Hukum</span>
+        <span class="skill-tag">Penulisan Ilmiah</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Microsoft Word & Excel</span>
+        <span class="skill-tag">Manajemen Waktu</span>
+        <span class="skill-tag">Kerja Tim</span>
+        <span class="skill-tag">Bahasa Arab</span>
+        <span class="skill-tag">Bahasa Inggris</span>
+        <span class="skill-tag">Kitab Kuning</span>
+        <span class="skill-tag">Adaptasi Cepat</span>
+      </div>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-box">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Penghargaan Nasional</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Organisasi Aktif</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Karya Diterbitkan</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Kegiatan MC & Host</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label reveal">Riwayat</div>
+  <h2 class="section-title reveal">Pendidikan</h2>
+  <div class="edu-list">
+    <div class="edu-item reveal">
+      <div class="edu-year">2024 — Sekarang</div>
+      <div>
+        <div class="edu-name">UIN Sunan Kalijaga Yogyakarta</div>
+        <div class="edu-detail">Jurusan Hukum Keluarga Islam, Fakultas Syariah dan Hukum. Mendalami ilmu hukum secara umum, baik pidana maupun perdata, dengan fokus pada kajian hukum keluarga.</div>
+      </div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2020 — 2024</div>
+      <div>
+        <div class="edu-name">MA Al-Islam Joresan</div>
+        <div class="edu-detail">Program khusus keagamaan berfokus pada pengembangan kemampuan membaca kitab kuning, bilingual (Bahasa Arab dan Inggris). Aktif sebagai pengurus pondok dan berbagai kegiatan pengembangan akademik dan organisasi siswa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZATIONS -->
+<section id="organizations">
+  <div class="section-label reveal">Kepemimpinan &amp; Keterlibatan</div>
+  <h2 class="section-title reveal">Pengalaman <em>Organisasi</em></h2>
+  <div class="org-grid">
+    <div class="org-card reveal">
+      <div class="org-year">2024 — Sekarang</div>
+      <div class="org-name">Forum Kajian Hukum Keluarga (FKHK)</div>
+      <ul class="org-roles">
+        <li>Sekretaris Umum</li>
+        <li>Anggota Divisi Advokasi</li>
+      </ul>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-year">2025 — Sekarang</div>
+      <div class="org-name">Pengurus Pondok Pesantren Putri Ar-Robithoh</div>
+      <ul class="org-roles">
+        <li>Ketua Bagian Keamanan</li>
+      </ul>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-year">2024 — Sekarang</div>
+      <div class="org-name">UKM JQH Al-Mizan</div>
+      <ul class="org-roles">
+        <li>Tim Redaktur Al-Qurro'</li>
+        <li>Anggota Divisi Tafsir</li>
+      </ul>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-year">2024 — Sekarang</div>
+      <div class="org-name">Kepengurusan Angkatan HKI-24</div>
+      <ul class="org-roles">
+        <li>Sekretaris 1</li>
+      </ul>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-year">2024 — Sekarang</div>
+      <div class="org-name">Ikatan Keluarga Mahasiswa Ponorogo</div>
+      <ul class="org-roles">
+        <li>Anggota</li>
+      </ul>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-year">2018 — Sekarang</div>
+      <div class="org-name">IPPNU Ringinputih</div>
+      <ul class="org-roles">
+        <li>Anggota</li>
+      </ul>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-year">2024 — 2025</div>
+      <div class="org-name">HMPS Hukum Keluarga Islam</div>
+      <ul class="org-roles">
+        <li>Anggota Divisi Ekonomi Kreatif</li>
+      </ul>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-year">2023 — 2024</div>
+      <div class="org-name">Pengurus PP Putri Assalaamah</div>
+      <ul class="org-roles">
+        <li>Ketua Bagian Keamanan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label reveal">Penghargaan</div>
+  <h2 class="section-title reveal">Prestasi</h2>
+  <div class="ach-list">
+    <div class="ach-item reveal">
+      <div class="ach-icon">★</div>
+      <div>
+        <div class="ach-title">Penerima Anugerah Kalijaga Prestasi</div>
+        <div class="ach-year">2025 · UIN Sunan Kalijaga</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-icon">②</div>
+      <div>
+        <div class="ach-title">Juara 2 Esai Nasional — Festival HKI UIN FAS Bengkulu</div>
+        <div class="ach-year">2025 · Tingkat Nasional</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-icon">②</div>
+      <div>
+        <div class="ach-title">Juara 2 Esai Se-Nusantara — HKI'S FEST UIN Sunan Kalijaga</div>
+        <div class="ach-year">2025 · Tingkat Nasional</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-icon">②</div>
+      <div>
+        <div class="ach-title">Juara 2 Videografi Sersantara 17 — CSSMORA UIN Sunan Kalijaga</div>
+        <div class="ach-year">2025</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-icon">★</div>
+      <div>
+        <div class="ach-title">Juara Harapan 1 Orasi Politik — Universitas Islam Indonesia</div>
+        <div class="ach-year">2025</div>
+     </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-icon">★</div>
+      <div>
+        <div class="ach-title">Juara 3 Lomba Pidato Bahasa Indonesia — UIN Sunan Kalijaga</div>
+        <div class="ach-year">2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="section-label reveal">Kepanitiaan &amp; Peran</div>
+  <h2 class="section-title reveal">Pengalaman <em>Kegiatan</em></h2>
+  <div class="act-tabs reveal">
+    <button class="act-tab active" onclick="showTab('sekretaris')">Sekretaris</button>
+    <button class="act-tab" onclick="showTab('moderator')">Moderator &amp; Host</button>
+    <button class="act-tab" onclick="showTab('mc')">Master of Ceremony</button>
+    <button class="act-tab" onclick="showTab('pemantik')">Pemantik</button>
+    <button class="act-tab" onclick="showTab('divisi')">Divisi</button>
+  </div>
+
+  <div class="act-panel active" id="tab-sekretaris">
+    <ul class="act-list">
+      <li>Musyawarah Besar I Forum Kajian Hukum Keluarga (FKHK) — 2026</li>
+      <li>Diklat Anggota Baru Forum Kajian Hukum Keluarga (FKHK) — 2026</li>
+    </ul>
+  </div>
+  <div class="act-panel" id="tab-moderator">
+    <ul class="act-list">
+      <li>Kelas Media DEMA FSH UIN Sunan Kalijaga</li>
+      <li>Launching Book Chapter Forum Kajian Hukum Keluarga (FKHK)</li>
+      <li>Podcast Forum Kajian Hukum Keluarga (FKHK)</li>
+      <li>Tadarus HKI Forum Kajian Hukum Keluarga (FKHK)</li>
+      <li>Kajian KAFHA HMPS Hukum Keluarga Islam</li>
+    </ul>
+  </div>
+  <div class="act-panel" id="tab-mc">
+    <ul class="act-list">
+      <li>Purnawiyata RA Muslimat NU 067 Carangrejo 01</li>
+      <li>Seminar Nasional Iflaw Project Vol. 3</li>
+      <li>Grand Launching &amp; Bedah Buku FKHK</li>
+      <li>Diklat ke-26 UKM JQH Al-Mizan</li>
+      <li>Grand Launching Jam'iyyatul Huffadzh Al-Wafa' FSH UIN Sunan Kalijaga</li>
+      <li>Rapat Besar HMPS Hukum Keluarga Islam</li>
+      <li>Pembukaan Musyawarah Besar I FKHK</li>
+      <li>Malam Puncak Miladiyyah ke-27 UKM JQH Al-Mizan</li>
+      <li>Pembekalan PKL Program Studi Hukum Keluarga Islam</li>
+      <li>Penutupan Diklat Anggota Baru FKHK</li>
+      <li>Halal bi Halal Keluarga Besar Bani KH. Shidiq</li>
+    </ul>
+  </div>
+  <div class="act-panel" id="tab-pemantik">
+    <ul class="act-list">
+      <li>Bedah Buku "Filosofi Teras" — Komunitas John Locke Squad (2025)</li>
+      <li>Kajian KAFHA: "Toxic Productivity" (2025)</li>
+    </ul>
+  </div>
+  <div class="act-panel" id="tab-divisi">
+    <ul class="act-list">
+      <li>Divisi Humas — HKI'S FEST 2025 HMPS Hukum Keluarga Islam UIN Sunan Kalijaga</li>
+      <li>Divisi Humas — Pekan Tafsir UKM JQH Al-Mizan (2025)</li>
+      <li>Divisi Acara — Launching Book Chapter FKHK (2025)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-label reveal">Publikasi &amp; Tulisan</div>
+  <h2 class="section-title reveal">Karya</h2>
+  <div class="works-grid">
+    <div class="work-card reveal">
+      <div class="work-type">Book Chapter · 2025</div>
+      <div class="work-title">"Marriage is Scary: Disonansi antara Kehidupan Nyata dan Narasi Media Sosial"</div>
+      <div class="work-pub">Dinamika Hukum Keluarga Islam Kontemporer</div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-type">Book Chapter · 2025</div>
+      <div class="work-title">"Monopoli Kekerasan Negara dan Impunitas Aparat: Pelanggaran Hak Sipil dalam Demonstrasi di Indonesia"</div>
+      <div class="work-pub">Pekan Hukum Pusat Studi dan Konsultasi Hukum</div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-type">Antologi · 2023</div>
+      <div class="work-title">Kontributor Buku "EUNOIA"</div>
+      <div class="work-pub">Antologi Puisi dan Cerpen</div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-type">Blog · Aktif</div>
+      <div class="work-title">Tulisan di Medium</div>
+      <div class="work-pub">@Najma Ulya — medium.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--ink); color: var(--cream);">
+  <div class="contact-inner reveal">
+    <div class="section-label" style="color: var(--gold-light);">Mari Terhubung</div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3rem); font-weight:300; margin:1rem 0; color:var(--cream);">
+      Hubungi <em style="color:var(--gold-light);">Saya</em>
+    </h2>
+    <p style="color:rgba(245,240,232,0.6); font-size:0.9rem; margin-bottom:1rem;">
+      Terbuka untuk peluang magang, kolaborasi riset, atau diskusi hukum keluarga.
+    </p>
+    <a class="contact-email" href="mailto:najmaizza05@gmail.com"
+       style="color:var(--gold-light); border-bottom:1px solid rgba(212,184,122,0.3);">
+      najmaizza05@gmail.com
+    </a>
+    <p class="contact-phone" style="color:rgba(245,240,232,0.5);">081252713022</p>
+    <a href="mailto:najmaizza05@gmail.com" class="btn btn-outline"
+       style="border-color:var(--gold); color:var(--gold-light);">
+      Kirim Pesan
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2025 Najma Ulya Izzatunnisa'</div>
+  <div style="color:var(--gold);">Hukum Keluarga Islam · UIN Sunan Kalijaga</div>
+</footer>
+
+<script>
+  // Nav toggle
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Smooth close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Tabs
+  function showTab(id) {
+    document.querySelectorAll('.act-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.act-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
